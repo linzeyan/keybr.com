@@ -1,7 +1,13 @@
+import { KeyboardOptions } from "@keybr/keyboard";
 import { type Lesson } from "@keybr/lesson";
 import { CurrentKeyRow, KeySetRow } from "@keybr/lesson-ui";
 import { LCG } from "@keybr/rand";
-import { makeKeyStatsMap, useResults } from "@keybr/result";
+import {
+  type KeyStatsMap,
+  makeKeyStatsMap,
+  type Result,
+  useResults,
+} from "@keybr/result";
 import { useSettings } from "@keybr/settings";
 import {
   TextInput,
@@ -10,7 +16,7 @@ import {
 } from "@keybr/textinput";
 import { StaticText } from "@keybr/textinput-ui";
 import { FieldSet } from "@keybr/widget";
-import { type ReactNode, useMemo } from "react";
+import { type ReactNode, useMemo, useRef } from "react";
 import { useIntl } from "react-intl";
 import * as styles from "./LessonPreview.module.less";
 
@@ -21,17 +27,15 @@ export function LessonPreview({
 }): ReactNode {
   const { formatMessage } = useIntl();
   const { settings } = useSettings();
-  const { results } = useResults();
+  const keyStatsMap = useKeyStatsMap(lesson);
   const { lessonKeys, textInput } = useMemo(() => {
-    const lessonKeys = lesson.update(
-      makeKeyStatsMap(lesson.letters, lesson.filter(results)),
-    );
+    const lessonKeys = lesson.update(keyStatsMap);
     const textInput = new TextInput(
       lesson.generate(lessonKeys, LCG(123)),
       toTextInputSettings(settings),
     );
     return { lessonKeys, textInput };
-  }, [settings, lesson, results]);
+  }, [settings, lesson, keyStatsMap]);
   return (
     <FieldSet
       legend={formatMessage({
@@ -51,4 +55,31 @@ export function LessonPreview({
       </div>
     </FieldSet>
   );
+}
+
+function useKeyStatsMap(lesson: Lesson): KeyStatsMap {
+  const { results } = useResults();
+  const { family } = KeyboardOptions.from(lesson.settings).layout;
+  const last = useRef<{
+    readonly results: readonly Result[];
+    readonly family: string;
+    readonly keyStatsMap: KeyStatsMap;
+  } | null>(null);
+  if (
+    last.current == null ||
+    last.current.results !== results ||
+    last.current.family !== family ||
+    !sameItems(last.current.keyStatsMap.letters, lesson.letters)
+  ) {
+    last.current = {
+      results,
+      family,
+      keyStatsMap: makeKeyStatsMap(lesson.letters, lesson.filter(results)),
+    };
+  }
+  return last.current.keyStatsMap;
+}
+
+function sameItems<T>(a: readonly T[], b: readonly T[]): boolean {
+  return a.length === b.length && a.every((item, index) => item === b[index]);
 }

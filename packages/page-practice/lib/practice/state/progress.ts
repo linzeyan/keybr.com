@@ -61,9 +61,13 @@ export class Progress {
     while (true) {
       const { length } = this.#results;
       if (length < results.length) {
-        for (const result of results.slice(length, length + 100)) {
-          this.append(result);
-        }
+        const end = performance.now() + 15;
+        let index = length;
+        do {
+          for (const result of results.slice(index, (index += 100))) {
+            this.append(result);
+          }
+        } while (index < results.length && performance.now() < end);
         if (listener != null) {
           listener({ total: results.length, current: length });
         }

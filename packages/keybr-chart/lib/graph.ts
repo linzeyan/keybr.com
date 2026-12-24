@@ -52,8 +52,16 @@ export function paintScatterPlot(
       const r = Math.round(
         Math.min(Math.max(proj.box.width / dx.length, 2), 6),
       );
-      for (let i = 0; i < dx.length; i++) {
-        g.fillCircle(proj.x(dx.at(i)), proj.y(dy.at(i)), r);
+      const { context } = g;
+      for (let i = 0; i < dx.length;) {
+        context.beginPath();
+        for (const end = Math.min(i + 100, dx.length); i < end; i++) {
+          const x = proj.x(dx.at(i));
+          const y = proj.y(dy.at(i));
+          context.moveTo(x + r, y);
+          context.arc(x, y, r, 0, Math.PI * 2);
+        }
+        context.fill();
       }
     });
   };
