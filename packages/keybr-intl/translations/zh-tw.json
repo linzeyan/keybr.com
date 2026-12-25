@@ -10,6 +10,8 @@
   "account.emailState.sentText": "我們已經將登入連結發送至 <strong>{email}</strong>。信件應該很快就會到達，請稍候一兩分鐘並檢查您的收件匣。",
   "account.publicProfile.description": "您的使用者頭貼與名稱會公開在您的個人檔案中。",
   "footer.githubLink.description": "keybr.com 的原始碼已公開在 Github 上。",
+  "footer.sponsorLink.description": "贊助完全自願，不會解鎖任何功能。",
+  "footer.sponsorLink.name": "贊助開發",
   "help.indicators.caption": "指標顏色的意義。",
   "help.keyboardZones.caption": "鍵盤區域和正確的手指放置位置。",
   "help.rule1.body": "<p>當您第一次開始練習時，電腦不瞭解您的打字技術，因此它會使用一小組最常見的字母來生成像是‘<em>E</em>’，‘<em>N</em>’，‘<em>I</em>’，‘<em>T</em>’，‘<em>R</em>’和‘<em>L</em>’這樣的單字。所有生成的單字都將由此字母集所組成，其餘的字母則不會被使用。由於字母的統計數據尚未確定，對應的指標會是灰色。</p>",

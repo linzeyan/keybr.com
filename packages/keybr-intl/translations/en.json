@@ -10,6 +10,8 @@
   "account.emailState.sentText": "We have sent an e-mail with the login link to <strong>{email}</strong>. It should arrive soon, please check your inbox in a minute or two.",
   "account.publicProfile.description": "Your user image and name as they are visible to the public in your profile.",
   "footer.githubLink.description": "The source code of keybr.com is available on Github.",
+  "footer.sponsorLink.description": "Donations are voluntary and don’t unlock anything.",
+  "footer.sponsorLink.name": "Sponsor",
   "help.indicators.caption": "Indicator color coding.",
   "help.keyboardZones.caption": "Keyboard zones and the proper finger placement.",
   "help.rule1.body": "<p>When you start practicing for the first time the computer knows nothing about your typing skills, so it uses a small set of the most common letters to generate words such as ‘<em>E</em>’, ‘<em>N</em>’, ‘<em>I</em>’, ‘<em>T</em>’, ‘<em>R</em>’ and ‘<em>L</em>’. All generated words will consist of this small letter set, with the remaining letters being unused. As the statistics for the letters are unknown, the corresponding indicators are gray.</p>",

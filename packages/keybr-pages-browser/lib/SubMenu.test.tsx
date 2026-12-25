@@ -34,6 +34,10 @@ test("render", () => {
     r.getByText("Github").closest("a")?.getAttribute("href"),
     "https://github.com/linzeyan/keybr.com",
   );
+  equal(
+    r.getByText("Sponsor").closest("a")?.getAttribute("href"),
+    "https://linzeyan.github.io/support/",
+  );
 
   r.unmount();
 });

@@ -113,3 +113,9 @@ git push origin v0.2.0
 ## 授權
 
 以 [GNU Affero General Public License v3.0](LICENSE) 釋出，和上游的 keybr.com 相同。注音資料來自小麥注音（MIT）與 libtabe（BSD），書本內容是維基文庫上的公有領域作品；完整的來源與授權聲明見 [NOTICE.md](NOTICE.md)。
+
+## 贊助
+
+贊助完全自願，不會解鎖任何功能。除了 Ko-fi，也可以用 [USDT 或 BTC](https://linzeyan.github.io/zh-tw/support/)。
+
+<a href="https://ko-fi.com/C7A32D2NFU"><img height="36" src="https://storage.ko-fi.com/cdn/kofi6.png?v=6" alt="Buy Me a Coffee at ko-fi.com"></a>

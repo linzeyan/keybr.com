@@ -1,3 +1,4 @@
+import { usePageData } from "@keybr/pages-shared";
 import { Link as StaticLink } from "@keybr/widget";
 import { useIntl } from "react-intl";
 import * as styles from "./SubMenu.module.less";
@@ -6,6 +7,7 @@ export function SubMenu() {
   return (
     <div className={styles.root}>
       <GithubLink />
+      <SponsorLink />
     </div>
   );
 }
@@ -22,6 +24,30 @@ function GithubLink() {
       })}
     >
       Github
+    </StaticLink>
+  );
+}
+
+function SponsorLink() {
+  const { formatMessage } = useIntl();
+  const { locale } = usePageData();
+  return (
+    <StaticLink
+      href={
+        locale === "zh-tw"
+          ? "https://linzeyan.github.io/zh-tw/support/"
+          : "https://linzeyan.github.io/support/"
+      }
+      target="sponsor"
+      title={formatMessage({
+        id: "footer.sponsorLink.description",
+        defaultMessage: "Donations are voluntary and don’t unlock anything.",
+      })}
+    >
+      {formatMessage({
+        id: "footer.sponsorLink.name",
+        defaultMessage: "Sponsor",
+      })}
     </StaticLink>
   );
 }
