@@ -1,7 +1,9 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { deepEqual, doesNotMatch } from "rich-assert";
 import { allLocales, defaultLocale } from "./locale.ts";
+import { loadMessages } from "./messages.ts";
 
 for (const locale of allLocales) {
   if (locale !== defaultLocale) {
@@ -59,6 +61,23 @@ for (const locale of allLocales) {
       );
     }
   });
+}
+
+for (const locale of allLocales) {
+  test(`every translation is compiled [${locale}]`, async () => {
+    const messages = await loadMessages(locale);
+    deepEqual(
+      Object.keys(loadTranslations(defaultLocale)).filter(
+        (id) => messages[messageIdHash(id)] == null,
+      ),
+      [],
+      "Run `pnpm run translate`",
+    );
+  });
+}
+
+function messageIdHash(id: string): string {
+  return createHash("sha512").update(id).digest("base64").substring(0, 8);
 }
 
 function loadTranslations(locale: string): Record<string, string> {
