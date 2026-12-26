@@ -22,8 +22,18 @@ type Hotkey = {
 };
 
 export const useHotkeys = (map: HotkeyMap): void => {
-  useWindowEvent("keydown", useHotkeysHandler(map));
+  const handler = useHotkeysHandler(map);
+  useWindowEvent("keydown", (event) => {
+    if (!pressesControl(event)) {
+      handler(event);
+    }
+  });
 };
+
+const pressesControl = ({ key, target }: KeyboardEvent): boolean =>
+  (key === "Enter" || key === " ") &&
+  target instanceof Element &&
+  target.matches(":is(a[href], button):focus-visible");
 
 export const useHotkeysHandler = (map: HotkeyMap) => {
   const ref = useRef<[Hotkey, Handler][]>([]);
