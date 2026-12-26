@@ -106,7 +106,7 @@ function Controller({
 }
 
 function nextTest(settings: CompositeSettings, generator: TextGenerator) {
-  return new Session({ ...settings, numLines: 5, numCols: 55 }, generator);
+  return new Session({ ...settings, numLines: 5, numCols: 64 }, generator);
 }
 
 function makeResult(session: Session): TestResult {

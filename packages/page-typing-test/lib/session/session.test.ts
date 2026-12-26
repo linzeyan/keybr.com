@@ -57,6 +57,26 @@ describe("session", () => {
   });
 });
 
+test("fit lines to the width of zhuyin letters", () => {
+  const session = new Session(
+    {
+      duration: { type: DurationType.Length, value: 10 },
+      numLines: 3,
+      numCols: 12,
+      textInput: textInputSettings,
+      textDisplay: textDisplaySettings,
+    },
+    new CommonWordsGenerator({ wordListSize: 1000 }, ["ㄓㄨˋ", "ㄧㄣ", "ㄍㄨㄟ"], FakeRNGStream(3)),
+  );
+
+  // Letters are as wide as Hanzi, two columns, tones and spaces take one, so
+  // the three words need 18 columns, not the 11 of their keys.
+  deepEqual(
+    session.getLines().lines.map(({ text }) => text),
+    ["ㄓㄨˋ ㄧㄣ ", "ㄍㄨㄟ ", "ㄓㄨˋ ㄧㄣ "],
+  );
+});
+
 test("fit zhuyin book lines to the width of their hanzi", () => {
   const session = new Session(
     {

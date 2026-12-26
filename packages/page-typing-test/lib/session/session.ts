@@ -19,6 +19,8 @@ import {
   type SessionSettings,
 } from "./types.ts";
 
+const fullWidth = /[\p{Script=Bopomofo}\u3000-\u303f\uff01-\uff60]/u;
+
 export class Session {
   static readonly emptyLines = {
     text: "",
@@ -209,9 +211,14 @@ export class Session {
 
   #width(word: string): number {
     let width = 0;
-    for (const { glyph } of splitStyledText(this.#format(word))) {
+    for (const { codePoint, glyph } of splitStyledText(this.#format(word))) {
       // A glyph like Hanzi is displayed in place of its keys, twice as wide.
-      width += glyph == null ? 1 : [...glyph].length * 2;
+      width +=
+        glyph != null
+          ? [...glyph].length * 2
+          : fullWidth.test(String.fromCodePoint(codePoint))
+            ? 2
+            : 1;
     }
     return width;
   }
