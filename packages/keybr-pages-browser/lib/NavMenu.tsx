@@ -7,7 +7,6 @@ import {
 } from "@keybr/pages-shared";
 import { Icon } from "@keybr/widget";
 import { clsx } from "clsx";
-import { type ReactNode } from "react";
 import { useIntl } from "react-intl";
 import { NavLink } from "react-router";
 import { LocaleSwitcher } from "./LocaleSwitcher.tsx";
@@ -20,45 +19,29 @@ export function NavMenu({ currentPath }: { readonly currentPath: string }) {
   return (
     <div className={styles.root}>
       {!staticSite && (
-        <MenuItem>
+        <div className={styles.group}>
           <AccountLink user={publicUser} />
-        </MenuItem>
+        </div>
       )}
 
-      <MenuItem>
+      <div className={styles.group}>
+        <MenuItemLink page={Pages.practice} />
+        <MenuItemLink page={Pages.typingTest} />
+        <MenuItemLink page={Pages.profile} />
+        <MenuItemLink page={Pages.layouts} />
+        <MenuItemLink page={Pages.help} />
+      </div>
+
+      <div className={styles.group}>
         <ThemeSwitcher />
         <LocaleSwitcher currentPath={currentPath} />
-      </MenuItem>
+      </div>
 
-      <MenuItem>
-        <MenuItemLink page={Pages.practice} />
-      </MenuItem>
-
-      <MenuItem>
-        <MenuItemLink page={Pages.profile} />
-      </MenuItem>
-
-      <MenuItem>
-        <MenuItemLink page={Pages.help} />
-      </MenuItem>
-
-      <MenuItem>
-        <MenuItemLink page={Pages.typingTest} />
-      </MenuItem>
-
-      <MenuItem>
-        <MenuItemLink page={Pages.layouts} />
-      </MenuItem>
-
-      <MenuItem>
+      <div className={styles.group}>
         <SubMenu />
-      </MenuItem>
+      </div>
     </div>
   );
-}
-
-function MenuItem({ children }: { readonly children: ReactNode }) {
-  return <div className={styles.item}>{children}</div>;
 }
 
 function AccountLink({ user }: { readonly user: AnyUser }) {

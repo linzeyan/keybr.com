@@ -28,9 +28,14 @@
 }
 
 .root:focus-visible {
+  .is-focused();
+  outline-offset: 2px;
+}
+
+.root:focus-visible,
+.root:hover:enabled {
   color: var(--Button--focused__color);
   background-color: var(--Button--focused__background-color);
-  outline: none;
 }
 
 .disabled {

@@ -86,7 +86,7 @@ function Content({ onSubmit }: { readonly onSubmit: () => void }) {
           <FieldList>
             <Field>
               <Button
-                size={16}
+                size={10}
                 icon={<Icon shape={mdiDeleteForever} />}
                 label={formatMessage({
                   id: "t_Reset",
@@ -100,7 +100,7 @@ function Content({ onSubmit }: { readonly onSubmit: () => void }) {
             <Field.Filler />
             <Field>
               <Button
-                size={16}
+                size={10}
                 icon={<Icon shape={mdiCheckCircle} />}
                 label={formatMessage({
                   id: "t_Done",

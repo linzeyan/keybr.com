@@ -1,5 +1,6 @@
 import { Button, Field, FieldList, Spacer } from "@keybr/widget";
 import { lazy, Suspense, useState } from "react";
+import { FormattedMessage } from "react-intl";
 
 const LazyCustomLayoutDesigner = lazy(
   () => import("./LazyCustomLayoutDesigner.tsx"),
@@ -24,7 +25,10 @@ export function CustomLayoutDesignerToggler() {
               setVisible(true);
             }}
           >
-            Design a custom layout
+            <FormattedMessage
+              id="t_Design_a_custom_layout"
+              defaultMessage="Design a custom layout"
+            />
           </Button>
           <Field.Filler />
         </FieldList>

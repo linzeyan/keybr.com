@@ -3,12 +3,12 @@
 }
 
 .small {
-  min-inline-size: 20rem;
+  min-inline-size: min(20rem, calc(100vi - 8rem));
   max-inline-size: 30rem;
   min-block-size: 5rem;
 }
 
 .large {
-  inline-size: 36rem;
+  inline-size: min(36rem, calc(100vi - 8rem));
   min-block-size: 24rem;
 }

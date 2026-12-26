@@ -2,7 +2,7 @@
   display: grid;
   grid-template-areas: ". main nav";
   grid-template-rows: 1fr;
-  grid-template-columns: 12rem 1fr auto;
+  grid-template-columns: minmax(0, 12rem) 1fr auto;
   min-block-size: 100vb;
 }
 
@@ -16,4 +16,16 @@
   margin: 0;
   padding-inline: 1rem;
   padding-block: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .body {
+    grid-template-areas: "nav" "main";
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav {
+    padding-block-end: 0;
+  }
 }

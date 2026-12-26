@@ -1,14 +1,15 @@
 import { usePageData } from "@keybr/pages-shared";
-import { Link as StaticLink } from "@keybr/widget";
+import { Icon, Link as StaticLink } from "@keybr/widget";
+import { mdiGithub, mdiHeartOutline } from "@mdi/js";
 import { useIntl } from "react-intl";
 import * as styles from "./SubMenu.module.less";
 
 export function SubMenu() {
   return (
-    <div className={styles.root}>
+    <>
       <GithubLink />
       <SponsorLink />
-    </div>
+    </>
   );
 }
 
@@ -16,14 +17,16 @@ function GithubLink() {
   const { formatMessage } = useIntl();
   return (
     <StaticLink
+      className={styles.link}
       href="https://github.com/linzeyan/keybr.com"
       target="github"
       title={formatMessage({
         id: "footer.githubLink.description",
-        defaultMessage: "The source code of keybr.com is available on Github.",
+        defaultMessage: "The source code of keybr.com is available on GitHub.",
       })}
     >
-      Github
+      <Icon className={styles.icon} shape={mdiGithub} />
+      <span>GitHub</span>
     </StaticLink>
   );
 }
@@ -33,6 +36,7 @@ function SponsorLink() {
   const { locale } = usePageData();
   return (
     <StaticLink
+      className={styles.link}
       href={
         locale === "zh-tw"
           ? "https://linzeyan.github.io/zh-tw/support/"
@@ -44,10 +48,13 @@ function SponsorLink() {
         defaultMessage: "Donations are voluntary and don’t unlock anything.",
       })}
     >
-      {formatMessage({
-        id: "footer.sponsorLink.name",
-        defaultMessage: "Sponsor",
-      })}
+      <Icon className={styles.icon} shape={mdiHeartOutline} />
+      <span>
+        {formatMessage({
+          id: "footer.sponsorLink.name",
+          defaultMessage: "Sponsor",
+        })}
+      </span>
     </StaticLink>
   );
 }

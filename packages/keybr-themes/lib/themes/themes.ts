@@ -1,6 +1,8 @@
+import { defineMessage, type MessageDescriptor } from "react-intl";
+
 export type Theme = {
   readonly id: string;
-  readonly name: string;
+  readonly name: string | MessageDescriptor;
 };
 
 export class ThemeList implements Iterable<Theme> {
@@ -26,43 +28,73 @@ export class ThemeList implements Iterable<Theme> {
 export const COLORS = new ThemeList([
   {
     id: "system",
-    name: "System",
+    name: defineMessage({
+      id: "t_color_System",
+      defaultMessage: "System",
+    }),
   },
   {
     id: "light",
-    name: "Light",
+    name: defineMessage({
+      id: "t_color_Light",
+      defaultMessage: "Light",
+    }),
   },
   {
     id: "dark",
-    name: "Dark",
+    name: defineMessage({
+      id: "t_color_Dark",
+      defaultMessage: "Dark",
+    }),
   },
   {
     id: "gray",
-    name: "Gray",
+    name: defineMessage({
+      id: "t_color_Gray",
+      defaultMessage: "Gray",
+    }),
   },
   {
     id: "yellow",
-    name: "Yellow",
+    name: defineMessage({
+      id: "t_color_Yellow",
+      defaultMessage: "Yellow",
+    }),
   },
   {
     id: "garden",
-    name: "Garden",
+    name: defineMessage({
+      id: "t_color_Garden",
+      defaultMessage: "Garden",
+    }),
   },
   {
     id: "coffee",
-    name: "Coffee",
+    name: defineMessage({
+      id: "t_color_Coffee",
+      defaultMessage: "Coffee",
+    }),
   },
   {
     id: "chocolate",
-    name: "Chocolate",
+    name: defineMessage({
+      id: "t_color_Chocolate",
+      defaultMessage: "Chocolate",
+    }),
   },
   {
     id: "honey",
-    name: "Honey",
+    name: defineMessage({
+      id: "t_color_Honey",
+      defaultMessage: "Honey",
+    }),
   },
   {
     id: "custom",
-    name: "Custom...",
+    name: defineMessage({
+      id: "t_color_Custom_",
+      defaultMessage: "Custom...",
+    }),
   },
 ]);
 

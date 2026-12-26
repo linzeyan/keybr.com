@@ -1,16 +1,11 @@
-.root {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding-inline: 0;
-  padding-block: 1rem;
-  font-size: 0.75rem;
-  text-align: center;
+@import "menu.less";
+
+.link {
+  .menu-row();
+  block-size: 2rem;
+  font-size: 0.85rem;
 }
 
-.root a {
-  color: var(--text-color);
-  text-decoration: none;
+.icon {
+  .menu-icon();
 }

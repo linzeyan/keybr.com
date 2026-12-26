@@ -23,12 +23,12 @@
 }
 
 .item_active {
-  color: var(--text-color);
+  color: var(--Value-color);
 }
 
 .item_inactive {
   border-block-end: var(--separator-border);
-  color: var(--text-color-f2);
+  color: var(--text-color);
 }
 
 .spacer {
@@ -51,4 +51,14 @@
 
 .disabled {
   .is-disabled();
+}
+
+@media (max-width: 800px) {
+  .root {
+    overflow-inline: auto;
+  }
+
+  .item {
+    flex: none;
+  }
 }

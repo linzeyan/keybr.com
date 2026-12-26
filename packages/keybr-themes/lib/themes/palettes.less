@@ -21,10 +21,24 @@
 }
 
 .use-interface-colors(@colors) {
-  --Name-color: lighten(@colors[@secondary], 20);
+  --Name-color: lighten(@colors[@secondary], 10);
   --Value-color: darken(@colors[@secondary], 10);
-  --Value--more__color: #2a7e21;
-  --Value--less__color: #a1464e;
+  --Value--more__color: #164f0f;
+  --Value--less__color: #7a2630;
+}
+
+/**
+ * The same roles for the themes with light text on a dark background.
+ */
+
+.use-dark-interface-colors(@colors) {
+  --text-color-f1: @colors[@secondary];
+  --Name-color: @colors[@secondary];
+  --Value-color: lighten(@colors[@secondary], 20);
+  --Value--more__color: #8fd486;
+  --Value--less__color: #ffb8bd;
+  --LessonKey--included__color: #ffffff;
+  --KeyboardKey-symbol__color: #ffffff;
 }
 
 .use-chart-colors(@colors, @mix) {

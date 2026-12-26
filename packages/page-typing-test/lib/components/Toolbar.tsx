@@ -3,6 +3,7 @@ import { Field, FieldList, Icon, IconButton, LinkButton } from "@keybr/widget";
 import { mdiCog } from "@mdi/js";
 import { clsx } from "clsx";
 import { memo, type ReactNode } from "react";
+import { useIntl } from "react-intl";
 import { durations } from "../session/index.ts";
 import { toCompositeSettings, typingTestProps } from "../settings.ts";
 import * as styles from "./Toolbar.module.less";
@@ -14,6 +15,7 @@ export const Toolbar = memo(function Toolbar({
   onChange: () => void;
   onConfigure: () => void;
 }) {
+  const { formatMessage } = useIntl();
   return (
     <FieldList>
       <Field.Filler />
@@ -21,7 +23,14 @@ export const Toolbar = memo(function Toolbar({
         <DurationSwitcher onChange={onChange} />
       </Field>
       <Field>
-        <IconButton icon={<Icon shape={mdiCog} />} onClick={onConfigure} />
+        <IconButton
+          icon={<Icon shape={mdiCog} />}
+          title={formatMessage({
+            id: "t_Settings",
+            defaultMessage: "Settings",
+          })}
+          onClick={onConfigure}
+        />
       </Field>
       <Field.Filler />
     </FieldList>
@@ -33,6 +42,7 @@ export const DurationSwitcher = memo(function DurationSwitcher({
 }: {
   onChange: () => void;
 }) {
+  const { formatMessage } = useIntl();
   const { settings, updateSettings } = useSettings();
   const compositeSettings = toCompositeSettings(settings);
   const children: ReactNode[] = [];
@@ -59,7 +69,7 @@ export const DurationSwitcher = memo(function DurationSwitcher({
           onChange();
         }}
       >
-        {label}
+        {formatMessage(label)}
       </LinkButton>,
     );
   }

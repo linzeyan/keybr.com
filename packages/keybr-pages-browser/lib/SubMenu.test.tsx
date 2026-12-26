@@ -31,7 +31,7 @@ test("render", () => {
 
   // The AGPL asks the site to offer its source code to every visitor.
   equal(
-    r.getByText("Github").closest("a")?.getAttribute("href"),
+    r.getByText("GitHub").closest("a")?.getAttribute("href"),
     "https://github.com/linzeyan/keybr.com",
   );
   equal(

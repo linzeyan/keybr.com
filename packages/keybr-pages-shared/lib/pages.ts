@@ -1,10 +1,10 @@
 import { defaultLocale } from "@keybr/intl";
 import {
-  mdiChartAreaspline,
+  mdiChartLine,
   mdiHelpCircleOutline,
-  mdiKeyboard,
   mdiKeyboardOutline,
-  mdiSpeedometer,
+  mdiTimerOutline,
+  mdiViewGridOutline,
 } from "@mdi/js";
 import { defineMessage, type MessageDescriptor } from "react-intl";
 import { type AnonymousUser, type AnyUser, type NamedUser } from "./types.ts";
@@ -72,7 +72,7 @@ export namespace Pages {
         defaultMessage:
           "Typing practice lessons to improve your speed and accuracy.",
       }),
-      icon: mdiKeyboard,
+      icon: mdiKeyboardOutline,
     },
     meta: [
       ...meta,
@@ -103,7 +103,7 @@ export namespace Pages {
         defaultMessage:
           "The detailed statistics regarding your learning progress.",
       }),
-      icon: mdiChartAreaspline,
+      icon: mdiChartLine,
     },
     meta: [{ name: "robots", content: "noindex" }],
   } satisfies PageInfo;
@@ -152,7 +152,7 @@ export namespace Pages {
         id: "page.typingTest.description",
         defaultMessage: "Typing speed and accuracy test.",
       }),
-      icon: mdiSpeedometer,
+      icon: mdiTimerOutline,
     },
     meta: [
       ...meta,
@@ -181,7 +181,7 @@ export namespace Pages {
         id: "page.layouts.description",
         defaultMessage: "Comparison charts of keyboard layouts.",
       }),
-      icon: mdiKeyboardOutline,
+      icon: mdiViewGridOutline,
     },
     meta: [
       ...meta,

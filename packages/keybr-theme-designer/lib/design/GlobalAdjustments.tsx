@@ -15,6 +15,7 @@ export function GlobalAdjustments() {
         <Field>
           <IconButton
             icon={<Icon shape={mdiMinusCircleOutline} />}
+            title="Less saturation"
             onClick={() => {
               setTheme(adjustColors(theme, "saturation", -0.05));
             }}
@@ -24,6 +25,7 @@ export function GlobalAdjustments() {
         <Field>
           <IconButton
             icon={<Icon shape={mdiPlusCircleOutline} />}
+            title="More saturation"
             onClick={() => {
               setTheme(adjustColors(theme, "saturation", +0.05));
             }}
@@ -36,6 +38,7 @@ export function GlobalAdjustments() {
         <Field>
           <IconButton
             icon={<Icon shape={mdiMinusCircleOutline} />}
+            title="Less brightness"
             onClick={() => {
               setTheme(adjustColors(theme, "brightness", -0.05));
             }}
@@ -45,6 +48,7 @@ export function GlobalAdjustments() {
         <Field>
           <IconButton
             icon={<Icon shape={mdiPlusCircleOutline} />}
+            title="More brightness"
             onClick={() => {
               setTheme(adjustColors(theme, "brightness", +0.05));
             }}

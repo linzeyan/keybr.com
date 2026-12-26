@@ -3,7 +3,7 @@ import { FakeIntlProvider } from "@keybr/intl";
 import { PageDataContext } from "@keybr/pages-shared";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { equal, isNotNull } from "rich-assert";
+import { equal, isNotNull, isTrue } from "rich-assert";
 import { NavMenu } from "./NavMenu.tsx";
 
 test("render", () => {
@@ -32,6 +32,10 @@ test("render", () => {
   isNotNull(r.queryByText("userName"));
   isNotNull(r.queryByText("正體中文"));
   isNotNull(r.queryByText("English"));
+  // An icon alone does not say what it does.
+  for (const item of r.container.querySelectorAll("a, button")) {
+    isTrue(item.textContent !== "" || (item as HTMLElement).title !== "");
+  }
 
   r.unmount();
 });

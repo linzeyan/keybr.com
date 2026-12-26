@@ -1,0 +1,65 @@
+@import "@keybr/widget/lib/index.less";
+
+/**
+ * A row of the site menu: an icon and a label, all icons in one column.
+ */
+
+.menu-row() {
+  display: flex;
+  position: relative;
+  gap: 0.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  padding-block: 0;
+  border-radius: 0.25rem;
+  color: var(--text-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--Value-color);
+    background-color: var(--primary-d1);
+  }
+
+  &:focus-visible {
+    .is-focused();
+  }
+}
+
+.menu-icon() {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: currentcolor;
+}
+
+/**
+ * A row of equal cells in one frame, as wide as the menu.
+ */
+
+.segments() {
+  display: flex;
+  border: var(--separator-border);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+
+.segment() {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: 2rem;
+  color: var(--text-color);
+
+  &:hover {
+    color: var(--Value-color);
+    background-color: var(--primary-d1);
+  }
+
+  &:focus-visible {
+    .is-focused();
+    outline-offset: -2px;
+  }
+}
+
+.segment-separator() {
+  border-inline-start: var(--separator-border);
+}

@@ -14,9 +14,10 @@ import {
 } from "@keybr/widget";
 import { mdiSkipNext, mdiSkipPrevious } from "@mdi/js";
 import { type ReactNode } from "react";
-import { FormattedMessage } from "react-intl";
+import { FormattedMessage, useIntl } from "react-intl";
 
 export function TargetSpeedProp(): ReactNode {
+  const { formatMessage } = useIntl();
   const { formatSpeed } = useFormatter();
   const { settings, updateSettings } = useSettings();
   const targetSpeed = settings.get(lessonProps.targetSpeed);
@@ -45,6 +46,10 @@ export function TargetSpeedProp(): ReactNode {
           <Dir swap="icon">
             <IconButton
               icon={<Icon shape={mdiSkipPrevious} />}
+              title={formatMessage({
+                id: "t_Lower_the_target_speed",
+                defaultMessage: "Lower the target speed",
+              })}
               disabled={targetSpeed === lessonProps.targetSpeed.min}
               onClick={() => {
                 updateSettings(
@@ -57,6 +62,10 @@ export function TargetSpeedProp(): ReactNode {
             />
             <IconButton
               icon={<Icon shape={mdiSkipNext} />}
+              title={formatMessage({
+                id: "t_Raise_the_target_speed",
+                defaultMessage: "Raise the target speed",
+              })}
               disabled={targetSpeed === lessonProps.targetSpeed.max}
               onClick={() => {
                 updateSettings(

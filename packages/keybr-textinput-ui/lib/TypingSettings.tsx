@@ -555,6 +555,7 @@ function SoundsThemeProp() {
 }
 
 function SoundThemePreview() {
+  const { formatMessage } = useIntl();
   const { settings } = useSettings();
   const soundVolume = settings.get(soundProps.soundVolume);
   const soundTheme = settings.get(soundProps.soundTheme);
@@ -586,6 +587,17 @@ function SoundThemePreview() {
     <IconButton
       icon={
         <Icon shape={playing ? mdiStopCircleOutline : mdiPlayCircleOutline} />
+      }
+      title={
+        playing
+          ? formatMessage({
+              id: "t_Stop_the_sound_preview",
+              defaultMessage: "Stop the sound preview",
+            })
+          : formatMessage({
+              id: "t_Preview_the_sound_theme",
+              defaultMessage: "Preview the sound theme",
+            })
       }
       onClick={() => {
         setPlaying(!playing);

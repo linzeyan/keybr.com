@@ -1,64 +1,101 @@
-@import "@keybr/widget/lib/index.less";
+@import "menu.less";
 
 .root {
   position: sticky;
-  inset-block-start: 0;
-  max-inline-size: 10rem;
+  inset-block-start: 1rem;
+  inline-size: 11rem;
+  border-radius: 0.25rem;
   box-shadow: var(--Surface__box-shadow);
   backdrop-filter: var(--Surface__backdrop-filter);
 }
 
-.item + .item {
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.75rem;
+}
+
+.group + .group {
   border-block-start: var(--separator-border);
 }
 
 .link {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  block-size: 2rem;
-  padding-inline: 1rem;
-  padding-block: 0;
-  color: var(--text-color);
-  line-height: 2rem;
-  text-decoration: none;
+  .menu-row();
+  block-size: 2.25rem;
 
   &.isActive {
-    color: var(--text-color);
-    background-color: var(--primary-l1);
+    color: var(--Value-color);
+    background-color: var(--primary-d1);
+  }
+
+  &.isActive::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 0.5rem;
+    inline-size: 3px;
+    border-radius: 2px;
+    background-color: var(--accent);
   }
 }
 
 .icon {
-  inline-size: 1rem;
-  block-size: 1rem;
-  fill: var(--secondary-f1);
+  .menu-icon();
 }
 
 .label {
   .text-truncate();
-  display: inline-block;
-  margin-inline-start: 0.5rem;
 }
 
 .accountLink {
-  display: flex;
+  .menu-row();
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding-inline: 0;
-  padding-block: 1rem;
-  color: var(--text-color);
-  text-decoration: none;
+  gap: 0;
+  padding-block: 0.75rem;
 
   &.isActive {
-    color: var(--text-color);
-    background-color: var(--primary-l1);
+    color: var(--Value-color);
+    background-color: var(--primary-d1);
   }
 }
 
 .userName {
   .text-truncate();
-  max-inline-size: 8rem;
+  max-inline-size: 100%;
   text-align: center;
+}
+
+@media (max-width: 1100px) {
+  .root {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    align-items: center;
+    inline-size: auto;
+    column-gap: 1rem;
+  }
+
+  .group {
+    flex-flow: row wrap;
+    padding-block: 0.25rem;
+  }
+
+  .group + .group {
+    border-block-start: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .link {
+    padding-inline: 0.6rem;
+
+    & > .icon {
+      display: none;
+    }
+  }
+
+  .root {
+    column-gap: 0.5rem;
+  }
 }

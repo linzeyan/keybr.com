@@ -1,10 +1,19 @@
-@import "@keybr/widget/lib/index.less";
+@import "../menu.less";
 
 .root {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  block-size: 3rem;
+  .segments();
+}
+
+.root > button {
+  .segment();
+
+  & + button {
+    .segment-separator();
+  }
+}
+
+.icon {
+  .menu-icon();
 }
 
 .menu {
@@ -35,6 +44,11 @@
   line-height: @field-height;
 }
 
+.item:focus-visible {
+  .is-focused();
+  outline-offset: -2px;
+}
+
 .item:hover {
   color: var(--MenuItem--hover__color);
   background-color: var(--MenuItem--hover__background-color);
@@ -48,4 +62,11 @@
 .item_selected:hover {
   color: var(--MenuItem--selected__color);
   background-color: var(--MenuItem--selected__background-color);
+}
+
+@media (max-width: 1100px) {
+  .root > button {
+    flex: none;
+    inline-size: 2.5rem;
+  }
 }

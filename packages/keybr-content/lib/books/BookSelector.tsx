@@ -1,5 +1,6 @@
 import { Field, FieldList, OptionList } from "@keybr/widget";
 import { type ReactNode } from "react";
+import { FormattedMessage } from "react-intl";
 import { Book } from "./book.ts";
 
 export function BookSelector({
@@ -13,7 +14,9 @@ export function BookSelector({
 }): ReactNode {
   return (
     <FieldList>
-      <Field>Book:</Field>
+      <Field>
+        <FormattedMessage id="t_Book:" defaultMessage="Book:" />
+      </Field>
       <Field>
         <OptionList
           size={24}

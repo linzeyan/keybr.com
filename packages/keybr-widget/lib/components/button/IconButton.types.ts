@@ -14,7 +14,7 @@ export type IconButtonProps = {
   readonly icon: ReactElement<IconProps>;
   readonly label?: ReactNode;
   readonly ref?: RefObject<IconButtonRef | null>;
-  readonly title?: string;
+  readonly title: string;
 } & FocusProps &
   MouseProps &
   KeyboardProps &
