@@ -1,6 +1,6 @@
 services:
   keybr:
-    image: ghcr.io/linzeyan/keybr.com:bopomofo
+    image: ghcr.io/linzeyan/keybr.com:latest
     build:
       dockerfile: ./Dockerfile
     volumes:

@@ -42,7 +42,7 @@ Cloudflare 建置環境預設的 Node.js 和 pnpm 版本太舊，所以要用環
 
 ### Docker（自架，有帳號功能）
 
-CI 會把映像檔推到 GitHub Container Registry：`bopomofo` 分支的最新版是 `ghcr.io/linzeyan/keybr.com:bopomofo`，正式版本則是版號，例如 `ghcr.io/linzeyan/keybr.com:0.1.0`。
+每次發版，CI 會把映像檔推到 GitHub Container Registry：最新的正式版是 `ghcr.io/linzeyan/keybr.com:latest`，要固定版本就用版號，例如 `ghcr.io/linzeyan/keybr.com:0.1.0`。
 
 設定放在容器內的 `/etc/keybr/env`，資料（資料庫、練習紀錄）放在 `/var/lib/keybr`：
 
@@ -51,7 +51,7 @@ docker run -d --name keybr \
   -p 3000:3000 \
   -v keybr-data:/var/lib/keybr \
   -v /path/to/env:/etc/keybr/env:ro \
-  ghcr.io/linzeyan/keybr.com:bopomofo
+  ghcr.io/linzeyan/keybr.com:latest
 ```
 
 也可以改用 [docker-compose.yaml](docker-compose.yaml)。設定檔範例：
