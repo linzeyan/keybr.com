@@ -72,7 +72,11 @@ export function Tour({ children, onClose, ...props }: TourProps): ReactNode {
           <div className={styles.root}>
             {currentSlide}
 
-            <LinkButton className={styles.close} onClick={close}>
+            <LinkButton
+              className={styles.close}
+              title={formatMessage({ id: "t_Close", defaultMessage: "Close" })}
+              onClick={close}
+            >
               <Icon shape={mdiClose} />
             </LinkButton>
 
